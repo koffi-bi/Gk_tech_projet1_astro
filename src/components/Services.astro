@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+
+const services = [
+  {
+    icon: 'globe',
+    title: 'Développement Web',
+    text: 'Sites vitrine, portails métier, plateformes e-commerce et applications web sur-mesure. Du maquettage à la mise en ligne.',
+    items: ['Sites vitrine & corporate', 'E-commerce & marketplace', 'Portails & extranets métier', 'Maintenance & performance'],
+  },
+  {
+    icon: 'smartphone',
+    title: 'Applications & Solutions digitales',
+    text: 'Applications mobiles et web métier pensées pour vos usages réels, de la conception au déploiement sur les stores.',
+    items: ['Applications mobiles iOS & Android', 'Applications web progressives', 'Outils métier sur-mesure', 'Intégrations API & SI existant'],
+  },
+  {
+    icon: 'bar-chart',
+    title: 'Data & Power BI',
+    text: 'Tableaux de bord et modèles de données qui transforment vos informations en décisions concrètes.',
+    items: ['Dashboards Power BI', 'Modélisation & data warehouse', 'ETL & automatisation des flux', 'Reporting & pilotage KPI'],
+  },
+  {
+    icon: 'cpu',
+    title: 'Automatisation & IA',
+    text: "Conception et intégration d'agents IA et de workflows automatisés qui font gagner du temps à vos équipes.",
+    items: ["Agents IA & chatbots métier", 'Automatisation de processus', 'Intégration LLM sur-mesure', "Assistants d'aide à la décision"],
+  },
+  {
+    icon: 'pen',
+    title: 'Création de contenu digital',
+    text: 'Contenus visuels, éditoriaux et vidéo pensés pour votre image de marque et vos canaux digitaux.',
+    items: ['Identité visuelle & UI kit', 'Contenu éditorial & SEO', 'Motion design & vidéo', 'Supports réseaux sociaux'],
+  },
+  {
+    icon: 'layers',
+    title: 'Services IT & conseil technologique',
+    text: 'Accompagnement stratégique et technique pour sécuriser et faire évoluer votre socle numérique.',
+    items: ['Audit & architecture technique', 'Hébergement & cloud (Azure)', 'Cybersécurité applicative', 'Formation des équipes'],
+  },
+];
+---
+
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Nos expertises</span>
+      <h2>Des services pensés pour votre croissance</h2>
+      <p>
+        Six domaines d'excellence, une seule promesse : des solutions
+        digitales qui créent de la valeur mesurable.
+      </p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+      <div class="services-tabs" role="tablist">
+        {services.map((s, i) => (
+          <button
+            class={`tab ${i === 0 ? 'active' : ''}`}
+            data-index={i}
+            role="tab"
+            aria-selected={i === 0}
+          >
+            <span class="tab-icon"><Icon name={s.icon} size={18} /></span>
+            <span class="tab-copy">
+              <span class="tab-title">{s.title}</span>
+              <span class="tab-num badge-mono">{String(i + 1).padStart(2, '0')}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="service-panel">
+        {services.map((s, i) => (
+          <div class={`panel ${i === 0 ? 'active' : ''}`} data-panel={i}>
+            <span class="panel-icon"><Icon name={s.icon} size={22} /></span>
+            <p class="panel-num badge-mono">{String(i + 1).padStart(2, '0')} / 06</p>
+            <h3>{s.title}</h3>
+            <p class="panel-text">{s.text}</p>
+            <div class="panel-items">
+              {s.items.map((it) => (
+                <span class="panel-item">
+                  <span class="check"><Icon name="check" size={13} strokeWidth={2.5} /></span>
+                  {it}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-head.center { max-width: 620px; margin-inline: auto; text-align: center; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .services-tabs { display: flex; flex-direction: column; gap: 10px; }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .tab-icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; }
+  .tab-copy { display: flex; flex-direction: column; gap: 3px; }
+  .tab-title { font-weight: 700; font-size: 15px; }
+  .tab-num { color: var(--color-text-muted); }
+  .tab.active {
+    background: var(--color-dark);
+    color: #fff;
+    border-color: var(--color-dark);
+  }
+  .tab.active .tab-num { color: var(--color-text-on-dark-muted); }
+
+  .service-panel { position: relative; min-height: 340px; }
+  .panel {
+    display: none;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius-md);
+    padding: 40px;
+  }
+  .panel.active { display: block; }
+  .panel-icon {
+    display: grid; place-items: center; width: 52px; height: 52px;
+    border-radius: 14px; background: var(--color-primary); color: #fff; margin-bottom: 18px;
+  }
+  .panel-num { color: var(--color-text-muted); margin-bottom: 8px; }
+  .panel h3 { font-size: 24px; margin-bottom: 14px; }
+  .panel-text { color: var(--color-text-muted); font-size: 16px; max-width: 560px; }
+  .panel-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .panel-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: 10px; padding: 12px 14px; font-size: 14.5px; font-weight: 500;
+  }
+  .check {
+    display: grid; place-items: center; width: 18px; height: 18px;
+    border-radius: 5px; background: var(--color-primary); color: #fff; flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .panel { padding: 26px; }
+    .panel-items { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const grid = document.getElementById('servicesGrid');
+  const tabs = grid?.querySelectorAll<HTMLButtonElement>('.tab');
+  const panels = grid?.querySelectorAll<HTMLDivElement>('.panel');
+
+  tabs?.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const index = tab.dataset.index;
+      tabs.forEach((t) => t.classList.remove('active'));
+      panels?.forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      grid?.querySelector(`[data-panel="${index}"]`)?.classList.add('active');
+    });
+  });
+</script>

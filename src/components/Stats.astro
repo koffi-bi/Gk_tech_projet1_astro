@@ -1,0 +1,36 @@
+---
+const stats = [
+  { value: '120+', label: 'Projets livrés' },
+  { value: '8 ans', label: "d'expertise" },
+  { value: '94%', label: 'Clients satisfaits' },
+  { value: '40+', label: 'Technologies' },
+];
+---
+
+<section class="stats section-soft">
+  <div class="container stats-grid">
+    {stats.map((s) => (
+      <div class="stat">
+        <p class="stat-value">{s.value}</p>
+        <p class="stat-label badge-mono">{s.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stats { padding: 0 0 72px; background: var(--color-bg-soft-2); }
+  .stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-top: 40px;
+  
+  }
+  .stat-value { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+  .stat-label { color: var(--color-text-muted); margin-top: 6px; text-transform: none; }
+
+  @media (max-width: 640px) {
+    .stats-grid { gap: 28px 40px; }
+  }
+</style>

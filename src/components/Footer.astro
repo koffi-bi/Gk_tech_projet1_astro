@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+
+const columns = [
+  {
+    title: 'Services',
+    links: ['Développement Web', 'Applications & Solutions digitales', 'Data & Power BI', 'Automatisation & IA'],
+  },
+  {
+    title: 'Entreprise',
+    links: ['À propos', 'Réalisations', 'Actualités', 'Contact'],
+  },
+];
+---
+
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#accueil" class="logo">
+        <span class="logo-mark"><Icon name="grid" size={18} strokeWidth={2.2} /></span>
+        NexTech
+      </a>
+      <p>
+        Studio digital expert en ingénierie logicielle, intelligence
+        artificielle et stratégie data depuis 2016.
+      </p>
+    </div>
+
+    {columns.map((col) => (
+      <div class="footer-col">
+        <p class="footer-col-title badge-mono">{col.title}</p>
+        <ul>
+          {col.links.map((l) => (<li><a href="#">{l}</a></li>))}
+        </ul>
+      </div>
+    ))}
+
+    <div class="footer-col">
+      <p class="footer-col-title badge-mono">Contact</p>
+      <ul>
+        <li><a href="mailto:contact@nextech.io">contact@nextech.io</a></li>
+        <li><a href="tel:+225100000000">+225 07 00 00 00 00</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} NexTech. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-dark); color: var(--color-text-on-dark); padding-top: 72px; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; margin-bottom: 16px; }
+  .logo-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--color-primary); color: #fff; }
+  .footer-brand p { color: var(--color-text-on-dark-muted); font-size: 14.5px; max-width: 280px; }
+
+  .footer-col-title { color: var(--color-text-on-dark-muted); margin-bottom: 16px; }
+  .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { color: var(--color-text-on-dark-muted); font-size: 14.5px; transition: color 0.15s; }
+  .footer-col a:hover { color: #fff; }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--color-text-on-dark-muted);
+  }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a:hover { color: #fff; }
+
+  @media (max-width: 900px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>

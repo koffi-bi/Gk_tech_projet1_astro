@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+
+const services = [
+  'Développement Web',
+  'Applications & Solutions digitales',
+  'Data & Power BI',
+  'Automatisation & IA',
+  'Création de contenu digital',
+  'Services IT & conseil',
+];
+---
+
+<section id="contact">
+  <div class="cta-banner">
+    <div class="container cta-inner">
+      <p>Décrivez-nous votre projet. Réponse sous 48h, sans engagement.</p>
+      <div class="cta-actions">
+        <a href="mailto:contact@Nenetech.io" class="btn btn-outline btn-white">
+          Parler à un expert <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="tel:+33100000000" class="btn btn-outline btn-white">
+          <Icon name="phone" size={16} /> Appeler
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact section">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <span class="eyebrow">Contact</span>
+        <h2>Démarrons votre projet ensemble</h2>
+        <p class="contact-text">
+          Partagez votre besoin, nous vous proposons une approche
+          personnalisée sous 48h, sans engagement.
+        </p>
+
+        <div class="contact-info">
+          <span class="info-icon"><Icon name="mail" size={18} /></span>
+          <div>
+            <p class="info-label badge-mono">Email</p>
+            <p class="info-value">contact@Nenetech.io</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <div class="form-row">
+          <label>
+            Nom complet *
+            <input type="text" name="name" placeholder="Nene Regis" required />
+          </label>
+          <label>
+            Email *
+            <input type="email" name="email" placeholder="Nene@entreprise.fr" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Entreprise
+            <input type="text" name="company" placeholder="Mon Entreprise SAS" />
+          </label>
+          <label>
+            Service concerné
+            <select name="service">
+              <option value="">Sélectionner...</option>
+              {services.map((s) => (<option value={s}>{s}</option>))}
+            </select>
+          </label>
+        </div>
+        <label>
+          Décrivez votre projet *
+          <textarea
+            name="message"
+            rows="4"
+            placeholder="Parlez-nous de votre besoin, de votre contexte, de vos contraintes..."
+            required
+          ></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary submit-btn">
+          Envoyer ma demande <Icon name="arrow-right" size={16} />
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-banner { background: var(--color-primary); color: #fff; padding: 36px 0; }
+  .cta-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .cta-inner p { font-size: 17px; font-weight: 500; }
+  .cta-actions { display: flex; gap: 12px; }
+  .btn-white { border-color: rgba(255,255,255,0.4); color: #fff; }
+  .btn-white:hover { background: rgba(255,255,255,0.14); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 64px;
+  }
+  .contact-copy h2 { margin-top: 14px; font-size: clamp(28px, 3.2vw, 38px); }
+  .contact-text { color: var(--color-text-muted); font-size: 16px; margin-top: 18px; max-width: 380px; }
+
+  .contact-info { display: flex; gap: 14px; align-items: center; margin-top: 36px; }
+  .info-icon {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    border-radius: 12px; background: var(--color-bg-soft); color: var(--color-primary);
+  }
+  .info-label { color: var(--color-text-muted); margin-bottom: 2px; }
+  .info-value { font-weight: 600; font-size: 15px; }
+
+  .contact-form {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--color-text); }
+  input, select, textarea {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 400;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text);
+    resize: vertical;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+  .submit-btn { justify-content: center; margin-top: 4px; }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>

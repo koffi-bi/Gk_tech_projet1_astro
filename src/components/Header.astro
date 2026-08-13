@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+
+const links = [
+  { href: '#accueil', label: 'Accueil' },
+  { href: '#a-propos', label: 'À propos' },
+  { href: '#services', label: 'Services' },
+  { href: '#realisations', label: 'Réalisations' },
+  { href: '#blog', label: 'Actualités' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#accueil" class="logo">
+      <span class="logo-mark"><Icon name="grid" size={18} strokeWidth={2.2} /></span>
+      NeneTech
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      {links.filter(l => l.label !== 'Actualités').map((l) => (
+        <a href={l.href}>{l.label}</a>
+      ))}
+    </nav>
+
+    <a href="#contact" class="btn btn-primary btn-header">
+      Démarrer un projet
+      <Icon name="arrow-right" size={16} />
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="navMobile" aria-label="Navigation mobile">
+    {links.map((l) => (<a href={l.href}>{l.label}</a>))}
+    <a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 19px;
+  }
+  .logo-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+  .nav a { opacity: 0.85; transition: opacity 0.15s; }
+  .nav a:hover { opacity: 1; color: var(--color-primary); }
+  .btn-header { flex-shrink: 0; }
+  .nav-toggle { display: none; flex-direction: column; gap: 4px; background: none; border: none; padding: 6px; }
+  .nav-toggle span { width: 22px; height: 2px; background: var(--color-text); border-radius: 2px; }
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 24px 20px;
+    border-top: 1px solid var(--color-border);
+  }
+  .nav-mobile a { padding: 10px 0; font-weight: 500; }
+  .nav-mobile .btn { margin-top: 10px; justify-content: center; }
+  .nav-mobile.open { display: flex; }
+
+  @media (max-width: 900px) {
+    .nav, .btn-header { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const mobile = document.getElementById('navMobile');
+  toggle?.addEventListener('click', () => mobile?.classList.toggle('open'));
+  mobile?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => mobile.classList.remove('open'))
+  );
+</script>

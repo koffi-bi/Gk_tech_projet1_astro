@@ -1,0 +1,198 @@
+---
+import Icon from './Icon.astro';
+
+const projects = [
+  {
+    tag: 'Application web',
+    title: 'Plateforme RH digitale',
+    text: "Solution de gestion des talents et onboarding pour une PME de 200 collaborateurs.",
+    stack: ['React', 'Node.js', 'PostgreSQL'],
+    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop',
+  },
+  {
+    tag: 'Data & Analyse',
+    title: 'Dashboard Power BI 360°',
+    text: 'Tableau de bord consolidé pour le pilotage commercial et opérationnel en temps réel.',
+    stack: ['Power BI', 'Azure', 'DAX'],
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+  },
+  {
+    tag: 'Automatisation & IA',
+    title: 'Agent IA support client',
+    text: "Assistant conversationnel déployé en production, traitant plus de 14 000 requêtes par mois.",
+    stack: ['LLM', 'Python', 'Azure'],
+    image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1200&auto=format&fit=crop',
+  },
+];
+---
+
+<section class="projects section-dark section" id="realisations">
+  <div class="container">
+    <div class="projects-head">
+      <div>
+        <span class="eyebrow">Réalisations</span>
+        <h2>Ce que nous avons construit</h2>
+      </div>
+      <a href="#contact" class="see-all">
+        Voir tous les projets <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((p) => (
+        <article class="project-card">
+          <div class="project-media">
+            <img src={p.image} alt={p.title} loading="lazy" />
+            <span class="project-tag">{p.tag}</span>
+          </div>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <div class="project-stack">
+            {p.stack.map((s) => (<span class="stack-chip badge-mono">{s}</span>))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+    gap: 24px;
+  }
+
+  .projects-head h2 {
+    margin-top: 12px;
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+
+  .see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-on-dark-muted);
+    font-weight: 500;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .see-all:hover {
+    color: #fff;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .project-media {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 20px;
+  }
+
+  .project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover .project-media img {
+    transform: scale(1.04);
+  }
+
+  .project-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .project-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .project-card p {
+    color: var(--color-text-on-dark-muted);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+
+  .project-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stack-chip {
+    border: 1px solid var(--color-border-dark);
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--color-text-on-dark-muted);
+  }
+
+
+  /* Tablettes */
+  @media (max-width: 900px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+
+  /* Mobiles */
+  @media (max-width: 600px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  /* Respecte les préférences d'accessibilité */
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-media img {
+      transition: none;
+    }
+
+    .project-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .project-card:hover .project-media img {
+      transform: none;
+    }
+  }
+
+</style>

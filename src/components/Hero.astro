@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+
+const bars = [38, 46, 42, 58, 40, 72, 50];
+const stack = ['React', 'Next.js', 'Python', 'Power BI', 'Azure', 'LLM'];
+---
+
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-pill">
+        <span class="dot"></span> Transformation digitale — depuis 2016
+      </span>
+
+      <h1>
+        Votre partenaire<br />
+        <span class="text-primary">en transformation</span><br />
+        digitale
+      </h1>
+
+      <p class="hero-lead">
+        Développement web, applications, intelligence artificielle, data et
+        automatisation — nous concevons les outils numériques qui propulsent
+        votre croissance.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">
+          Démarrer un projet <Icon name="arrow-right" size={16} />
+        </a>
+        <a href="#realisations" class="btn btn-secondary">Voir nos réalisations</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card card-dark card-agent">
+        <div class="card-agent-head">
+          <span class="agent-icon"><Icon name="cpu" size={18} /></span>
+          <div>
+            <p class="card-title">Agent IA déployé</p>
+            <p class="card-sub badge-mono">support.client · prod</p>
+          </div>
+        </div>
+        <ul class="agent-stats">
+          <li><span>Requêtes traitées</span><strong class="badge-mono">14 821</strong></li>
+          <li><span>Taux de résolution</span><strong class="badge-mono">91.4%</strong></li>
+          <li><span>Temps moyen</span><strong class="badge-mono">0.8s</strong></li>
+        </ul>
+        <div class="progress"><span style="width: 91%"></span></div>
+      </div>
+
+      <div class="card card-light card-dash">
+        <div class="card-dash-head">
+          <span class="dash-icon"><Icon name="bar-chart" size={16} /></span>
+          <p class="card-title">Dashboard Power BI</p>
+        </div>
+        <div class="bars">
+          {bars.map((h, i) => (
+            <span style={`height:${h}px`} class={i === 5 ? 'bar bar-active' : 'bar'}></span>
+          ))}
+        </div>
+        <div class="dash-foot">
+          <span class="badge-mono">CA mensuel</span>
+          <span class="badge-mono positive">+18.2%</span>
+        </div>
+      </div>
+
+      <div class="card card-primary card-stack">
+        <p class="card-sub badge-mono">Stack technologique</p>
+        <div class="chips">
+          {stack.map((s) => (<span class="chip">{s}</span>))}
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+</section>
+     
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 78% 12%, rgba(47,91,255,0.08), transparent 55%),
+      var(--color-bg-soft-2);
+    padding: 64px 0 96px;
+    overflow: clip;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .eyebrow-pill {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-card);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary); display: inline-block; }
+  h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.06; }
+  .text-primary { color: var(--color-primary); }
+  .hero-lead {
+    margin-top: 26px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+
+  .hero-visual { position: relative; min-height: 420px; }
+  .card {
+    position: absolute;
+    border-radius: var(--radius-md);
+    padding: 22px;
+    box-shadow: var(--shadow-float);
+  }
+  .card-dark { background: var(--color-dark); color: var(--color-text-on-dark); top: 0; right: 0; width: 300px; }
+  .card-light { background: #fff; top: 200px; left: 0; width: 270px; border: 1px solid var(--color-border); }
+  .card-primary { background: var(--color-primary); color: #fff; top: 380px; right: 10px; width: 260px; }
+
+  .card-agent-head { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  .agent-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(47,91,255,0.2); color: var(--color-primary); display: grid; place-items: center; }
+  .card-title { font-weight: 700; font-size: 14.5px; margin: 0 0 2px; }
+  .card-sub { color: var(--color-text-on-dark-muted); margin: 0; }
+  .card-light .card-sub { color: var(--color-text-muted); }
+
+  .agent-stats { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .agent-stats li { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--color-text-on-dark-muted); }
+  .agent-stats strong { color: #fff; font-weight: 600; }
+  .progress { height: 4px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--color-primary); border-radius: 4px; }
+
+  .card-dash-head { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .dash-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--color-bg-soft-2); color: var(--color-primary); display: grid; place-items: center; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 60px; margin-bottom: 14px; }
+  .bar { flex: 1; background: var(--color-bg-soft-2); border-radius: 4px 4px 0 0; }
+  .bar-active { background: var(--color-primary); }
+  .dash-foot { display: flex; justify-content: space-between; }
+  .positive { color: var(--color-success); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-copy { text-align: center; }
+    .hero-lead { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { min-height: 520px; margin-top: 24px; }
+    .card-dark { right: 50%; transform: translateX(50%); top: 0; }
+    .card-light { left: 50%; transform: translateX(-50%); top: 190px; }
+    .card-primary { right: 50%; transform: translateX(50%); top: 400px; }
+  }
+</style>
